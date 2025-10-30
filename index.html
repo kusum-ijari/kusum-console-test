@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepgram Flux Playground - Turn-Taking Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>🎙️ Deepgram Flux Playground</h1>
+                <p class="subtitle">Real-time Speech Recognition with Turn-Taking Detection</p>
+            </div>
+        </header>
+
+        <main>
+            <div class="playground-grid">
+                <!-- Left Panel - Controls -->
+                <aside class="controls-panel">
+                    <div class="card">
+                        <h2>Configuration</h2>
+
+                        <div class="form-group">
+                            <label for="apiKey">API Key</label>
+                            <input
+                                type="password"
+                                id="apiKey"
+                                placeholder="Enter your Deepgram API key"
+                                autocomplete="off"
+                            >
+                            <small>Get your API key from <a href="https://console.deepgram.com/" target="_blank">Deepgram Console</a></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="model">Model</label>
+                            <select id="model">
+                                <option value="flux-general-en" selected>flux-general-en</option>
+                                <option value="flux-general">flux-general</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="language">Language</label>
+                            <select id="language">
+                                <option value="en" selected>English (en)</option>
+                                <option value="multi">Multi-language</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="punctuate" checked>
+                                <span>Punctuate</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="smartFormat" checked>
+                                <span>Smart Formatting</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="interimResults" checked>
+                                <span>Interim Results</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endpointing">Endpointing (ms)</label>
+                            <input
+                                type="number"
+                                id="endpointing"
+                                value="250"
+                                min="50"
+                                max="2000"
+                                step="50"
+                            >
+                            <small>Time to wait before detecting end of turn</small>
+                        </div>
+
+                        <button id="startButton" class="btn btn-primary">
+                            <span class="btn-icon">🎤</span>
+                            Start Recording
+                        </button>
+
+                        <button id="stopButton" class="btn btn-danger" disabled>
+                            <span class="btn-icon">⏹️</span>
+                            Stop Recording
+                        </button>
+
+                        <div id="statusIndicator" class="status-indicator">
+                            <span class="status-dot"></span>
+                            <span id="statusText">Ready</span>
+                        </div>
+                    </div>
+
+                    <div class="card info-card">
+                        <h3>Turn-Taking Events</h3>
+                        <ul>
+                            <li><strong>StartOfTurn:</strong> User begins speaking</li>
+                            <li><strong>EagerEndOfTurn:</strong> Early signal to start LLM response</li>
+                            <li><strong>TurnResumed:</strong> User continues after brief pause</li>
+                            <li><strong>EndOfTurn:</strong> User finished speaking</li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Right Panel - Results -->
+                <section class="results-panel">
+                    <div class="card">
+                        <h2>Live Transcription</h2>
+                        <div id="transcriptionContainer" class="transcription-container">
+                            <div class="empty-state">
+                                <p>Click "Start Recording" to begin transcribing...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Turn-Taking Events Log</h2>
+                        <div id="eventsLog" class="events-log">
+                            <div class="empty-state">
+                                <p>Turn-taking events will appear here...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Raw WebSocket Messages</h2>
+                        <div id="debugLog" class="debug-log">
+                            <div class="empty-state">
+                                <p>Raw API responses will appear here...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built with <a href="https://deepgram.com" target="_blank">Deepgram Flux API</a> |
+            <a href="https://developers.deepgram.com/docs/flux" target="_blank">Documentation</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

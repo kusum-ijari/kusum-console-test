@@ -1,0 +1,26 @@
+{
+  "name": "deepgram-flux-playground",
+  "version": "1.0.0",
+  "description": "A recreation of the Deepgram Flux playground featuring real-time speech recognition with turn-taking detection",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "deepgram",
+    "flux",
+    "speech-recognition",
+    "voice-agent",
+    "turn-taking",
+    "websocket",
+    "stt",
+    "speech-to-text"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kusum-ijari/kusum-console-test.git"
+  }
+}
